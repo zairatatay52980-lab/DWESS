@@ -61,6 +61,12 @@ class ActivityController extends Controller
         ]);
     }
 
+    public function show(Activity $activity): View
+    {
+        $activity->load(['category', 'organizer', 'attendees']);
+        return view('activities.show', compact('activity'));
+    }
+
     
 
 }
