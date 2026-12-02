@@ -1,11 +1,11 @@
-
 <x-layout title="Actividades">
-    <h1>Listado de actividades</h1>
+    <h1>Próximas actividades</h1>
 
-    <div>
+    <div class="cards">
         @foreach ($activities as $activity)
-            <li>{{ $activity->title }} - {{ $activity->category->name }}</li>
+            <x-activity-card :activity="$activity" />
         @endforeach
     </div>
+
+    {{ $activities->links() }}
 </x-layout>
-    

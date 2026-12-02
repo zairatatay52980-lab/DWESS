@@ -1,46 +1,50 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Laravel sabe que debe ejecutar automáticamente __invoke().
+Route::get('/', HomeController::class)->name('home');
 
-Route::get('/zaira', function() {
-    return "Holaa Zairaaaa";
-});
+// Route::view() se utiliza para páginas estáticas que no necesitan ejecutar lógica
+Route::view('/about', 'about')->name('about');
 
-Route::get('/about.blade', function(){
-    return view('about');
-});
-
-Route::get('/about.blade', function(){
-    return view('about', ['nombre' => 'ACTIVATE']);
-});
-
-Route::get('/about/{nombre}', function (string $nombre){
-    return view('about', ['nombre' => $nombre]);
-});
+Route::permanentRedirect('/actividades', '/activities');
 
 Route::get('/activities', [ActivityController::class, 'index'])
     ->name('activities.index');
 
+Route::get('/actividades', fn () => redirect()->route('activities.index', status: 301));
 
-Route::get('/activities/{id}', [ActivityController::class, 'show'])
+
+
+Route::get('/activities/create', [ActivityController::class, 'create'])
+    ->name('activities.create');
+
+Route::post('/activities', [ActivityController::class, 'store'])
+    ->name('activities.store');
+
+Route::get('/activities/{activity}', [ActivityController::class, 'show'])
+    ->name('activities.show');
+    
+Route::get('/activities/{activity}', [ActivityController::class, 'show'])
     ->name('activities.show');
 
-Route::get('/categories/{slug}', [CategoryController::class, 'show'])
-->where('slug', '[a-z-]+')
+Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])
     ->name('categories.show');
 
-Route::get('/activities', [ActivityController::class, 'index']);
+Route::get('/users/{user}', [UserController::class, 'show'])
+    ->name('users.show');
 
-Route::view('/about', 'about')
-    ->name('about');
-
-Route::get('/activities/category/{category}', [ActivityController::class, 'category']);
-
-Route::get('/categories/{id}', [CategoryController::class, 'detalles']);
-
+/*
+Route::controller(ActivityController::class)
+->prefix('activities')
+->name('activities.')
+->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{id}', 'show')->whereNumber('id')->name('show');
+});
+*/

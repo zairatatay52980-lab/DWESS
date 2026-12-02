@@ -3,15 +3,14 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -33,14 +32,18 @@ class User extends Authenticatable
         ];
     }
 
-
-    
+    /**
+     * Actividades que organiza el usuario.
+     */
     public function organizedActivities(): HasMany
     {
-        return $this->hasMany(Activity::class);
+        return $this->hasMany(Activity::class, 'user_id');
     }
-    // Actividades a las que asiste
-    public function activities(): BelongsToMany
+
+    /**
+     * Actividades a las que el usuario se ha inscrito (tabla pivote activity_user).
+     */
+    public function joinedActivities(): BelongsToMany
     {
         return $this->belongsToMany(Activity::class)->withTimestamps();
     }
