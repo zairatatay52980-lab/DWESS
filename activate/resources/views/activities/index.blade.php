@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -21,3 +22,16 @@
         </ul>
     </body>
 </html>
+=======
+<x-layout title="Actividades">
+    <h1>Próximas actividades</h1>
+
+    <div class="cards">
+        @foreach ($activities as $activity)
+            <x-activity-card :activity="$activity" />
+        @endforeach
+    </div>
+
+    {{ $activities->links() }}
+</x-layout>
+>>>>>>> e919779406a5a17c37eaa36c1a8331a77dc2bee8

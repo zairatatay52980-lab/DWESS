@@ -7,6 +7,11 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+<<<<<<< HEAD
+=======
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+>>>>>>> e919779406a5a17c37eaa36c1a8331a77dc2bee8
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -29,4 +34,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+<<<<<<< HEAD
+=======
+
+    /**
+     * Actividades que organiza el usuario.
+     */
+    public function organizedActivities(): HasMany
+    {
+        return $this->hasMany(Activity::class, 'user_id');
+    }
+
+    /**
+     * Actividades a las que el usuario se ha inscrito (tabla pivote activity_user).
+     */
+    public function joinedActivities(): BelongsToMany
+    {
+        return $this->belongsToMany(Activity::class)->withTimestamps();
+    }
+>>>>>>> e919779406a5a17c37eaa36c1a8331a77dc2bee8
 }

@@ -8,7 +8,11 @@
 
 <h2>Productos disponibles</h2>
 
+<<<<<<< HEAD
 <table border="1" >
+=======
+<table border="1">
+>>>>>>> e919779406a5a17c37eaa36c1a8331a77dc2bee8
     <tr>
         <th>ID</th>
         <th>Nombre</th>
