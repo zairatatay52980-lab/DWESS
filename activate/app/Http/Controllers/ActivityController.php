@@ -8,6 +8,8 @@ use Illuminate\View\View;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\StoreActivityRequest;
+use App\Http\Requests\UpdateActivityRequest;
 
 
 class ActivityController extends Controller
@@ -62,6 +64,12 @@ class ActivityController extends Controller
 
         return redirect()->route('activities.show', $activity)
         ->with('success', 'Actividad publicada');
+    }
+
+    public function destroy(Activity $activity): RedirectResponse{
+        $activity->delete();
+        return redirect()->route('activities.index')
+            ->with('success', 'Actividad eliminada');
     }
     
 }
