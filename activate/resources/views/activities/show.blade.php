@@ -23,6 +23,15 @@
                 <a href="{{ route('users.show', $activity->organizer) }}">{{ $activity->organizer->name }}</a>
             </li>
         </ul>
+        <a href="{{ route('activities.edit', $activity) }}" role="button">Editar</a>
+
+        <form method='POST' 
+        action="{{ route('activities.destroy', $activity) }}"
+        onsubmit="return confirm('Seguro?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="contrast">Borrar</button>
+        </form>
     </article>
 
     <h2>Asistentes</h2>
